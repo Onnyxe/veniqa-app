@@ -1,15 +1,15 @@
-FROM node:lts-alpine
+FROM node:16-alpine
 
-# set working directory
+RUN apk add --no-cache python3 make g++
+
 WORKDIR /app
 
-# add `/app/node_modules/.bin` to $PATH
-ENV PATH /app/node_modules/.bin:$PATH
-
-# install and cache app dependencies
 COPY package.json /app/package.json
-RUN npm install
+
+RUN npm install --legacy-peer-deps
+
 RUN npm install @vue/cli@3.7.0 -g
 
-# start app
+COPY . /app
+
 CMD ["npm", "run", "serve"]

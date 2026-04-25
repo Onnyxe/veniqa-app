@@ -1,15 +1,8 @@
 FROM node:16
-
 WORKDIR /app
-
 COPY package*.json /app/
-
 RUN npm install
-
-RUN npm run build
-
+RUN npx rimraf build/ && npm run build
 COPY . /app/
-
 EXPOSE 3000
-
-CMD [ "npm", "start" ]
+CMD ["node", "./build/bin/www"]
